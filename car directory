@@ -1,0 +1,157 @@
+Telephone Directory:
+Develop a C program to search for the location or area of a person based on their phone number in a telephone directory
+
+
+
+RESEARCH:
+What is the Telephone Directory?
+A telephone directory, commonly called a telephone book, telephone address book, phonebook, or the white and yellow pages, is a listing of telephone subscribers in a geographical area or subscribers to services provided by the organization that publishes the directory. Its purpose is to allow the telephone number of a subscriber identified by name and address to be found.
+
+History:-
+Telephone directories are a type of city directory. Books listing the inhabitants of an entire city were widely published starting in the 18th century, before the invention of the telephone.
+The first telephone directory, consisting of a single piece of cardboard, was issued on 21 February 1878; it listed 50 individuals, businesses, and other offices in New Haven, Connecticut, that had telephones.The directory was not alphabetized and no numbers were included with the people listed in it. In 1879, Dr. Moses Greeley Parker suggested the format of the telephone directory be changed so that subscribers appeared in alphabetical order and each telephone be identified with a number. Parker came to this idea out of fear that Lowell, Massachusetts's four operators would contract measles and be unable to connect telephone subscribers to one another.
+The first British telephone directory was published on 15 January 1880 by The Telephone Company. It contained 248 names and addresses of individuals and businesses in London; telephone numbers were not used at the time as subscribers were asked for by name at the exchange. The directory is preserved as part of the British phone book collection by BT Archives.
+
+
+REFERENCE:
+RTO Codes of All States in India (Updated List 2025)
+
+ANALYSIS:
+
+State / UT
+RTO Code
+Andhra Pradesh
+AP
+Arunachal Pradesh
+AR
+Assam
+AS
+Bihar
+BR
+Chandigarh
+CH
+Delhi
+DL
+Goa
+GA
+Gujarat
+GJ
+Haryana
+HR
+Himachal Pradesh
+HP
+Jammu & Kashmir
+JK
+Jharkhand
+JH
+Karnataka
+KA
+Kerala
+KL
+Lakshadweep
+LD
+Madhya Pradesh
+MP
+
+
+
+
+IDEATE:
+This program creates a mini directory of 5 people, where each person has:
+Name
+
+
+Car Plate Number
+
+
+Area
+
+
+The goal is:The user enters a car plate number → Program finds which area the car belongs to.
+
+
+BUILD:
+#include <stdio.h>
+#include <string.h>
+
+struct Directory {
+    char name[50];
+    char plate[20];
+    char area[50];
+};
+
+int main() {
+    struct Directory dir[5] = {
+        {"Rajesh Kumar", "MH12AB1234", "Pune"},
+        {"Anita Rao",    "KA03MN9876", "Bengaluru"},
+        {"Neha Singh",   "DL8CAR4321", "Delhi"},
+        {"Suresh",       "TN07CD5566", "Chennai"},
+        {"Varun Joshi",  "MH14XY9999", "Pune"}
+    };
+
+    char search[20];
+    int found = 0;
+
+    printf("Enter a car plate number to search: ");
+    scanf("%s", search);
+
+    for (int i = 0; i < 5; i++) {
+        if (strcmp(search, dir[i].plate) == 0) {
+            printf("\nRecord Found!\n");
+            printf("Owner Name : %s\n", dir[i].name);
+            printf("Plate No   : %s\n", dir[i].plate);
+            printf("Area       : %s\n", dir[i].area);
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found) {
+        printf("\nNo record found for plate number: %s\n", search);
+    }
+
+    return 0;
+}
+TEST:
+Case 1:
+Enter a car plate number to search: MH12AB1234
+
+Record Found!
+Owner Name : Rajesh Kumar
+Plate No   : MH12AB1234
+Area       : Pune
+Case 2:
+Enter a car plate number to search: KA03MN9876
+
+Record Found!
+Owner Name : Anita Rao
+Plate No   : KA03MN9876
+Area       : Bengaluru
+Case 3:
+Enter a car plate number to search: DL8CAR4321
+
+Record Found!
+Owner Name : Neha Singh
+Plate No   : DL8CAR4321
+Area       : Delhi
+
+Case 4:
+Enter a car plate number to search: TN07CD5566
+
+Record Found!
+Owner Name : Suresh
+Plate No   : TN07CD5566
+Area       : Chennai
+
+IMPLEMENTATION:
+
+
+
+
+
+
+
+
+
+
+
